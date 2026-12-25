@@ -216,7 +216,7 @@ footer small{flex-basis:100%;font-size:.875rem;color:#d9b9ae}
     <dl>
       <div data-d="2-6"><dt data-es="Martes a sábado">Tuesday to Saturday</dt><dd>9 AM – 7 PM</dd></div>
       <div data-d="0-1"><dt data-es="Domingo y lunes">Sunday and Monday</dt><dd data-es="Cerrado">Closed</dd></div>
-      <div id="xmas"><dt data-es="24 y 25 de diciembre">December 24 and 25</dt><dd data-es="Llame antes">Call first</dd></div>
+      <div id="xmas"><dt data-es="24, 25 y 31 de diciembre y 1 de enero">December 24, 25, 31 and January 1</dt><dd data-es="Llame antes">Call first</dd></div>
     </dl>
   </div></div>
 </section>
@@ -237,7 +237,7 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],ca
 let es=false,held=calm.matches;
 
 // open or closed right now, on Miami time
-const shut=['2026-12-24','2026-12-25']; // Google says hours might differ on these days
+const shut=['2026-12-24','2026-12-25','2026-12-31','2027-01-01']; // holidays: call first
 const now=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
   const base=Date.UTC(+p.year,p.month-1,+p.day),h=+p.hour+p.minute/60,day=i=>new Date(base+i*864e5),iso=i=>day(i).toISOString().slice(0,10),works=i=>day(i).getUTCDay()>1&&!shut.includes(iso(i));
   const d=day(0).getUTCDay(),open=works(0)&&h>=9&&h<19,el=$('#now');el.className='now'+(open?' open':'');el.innerHTML='<i></i><span></span>';
